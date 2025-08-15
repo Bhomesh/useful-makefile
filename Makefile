@@ -775,6 +775,11 @@ zsh:
 	@if [ ! -d "$$HOME/.oh-my-zsh" ]; then \
 		echo "$(YELLOW)Installing Oh My Zsh...$(RESET)"; \
 		sh -c "$$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended; \
+		git clone https://github.com/zsh-users/zsh-autosuggestions.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions; \
+		git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting; \
+		git clone https://github.com/djui/alias-tips.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/alias-tips; \
+		sed -i '/^plugins=/c\plugins=(git zsh-autosuggestions zsh-syntax-highlighting helm kubectl docker z alias-tips aws virtualenv minikube kind zsh-navigation-tools)' ~/.zshrc && \
+		omz theme set steeef && \
 		echo "$(GREEN)Oh My Zsh installed successfully.$(RESET)"; \
 		echo "$(YELLOW)To use Zsh as your default shell, run: chsh -s $$(which zsh)$(RESET)"; \
 	else \
