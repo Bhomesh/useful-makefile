@@ -1,0 +1,40 @@
+name: CI & Multi-Platform Validation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate Makefile & Status (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check Shell Scripts Syntax
+        run: |
+          bash -n scripts/installer.sh
+          bash -n scripts/status.sh
+
+      - name: Test 'make help'
+        run: make help
+
+      - name: Test 'make list'
+        run: make list
+
+      - name: Test 'make status'
+        run: make status
+
+      - name: Test Single Tool Checks
+        run: |
+          make GIT
+          make check-git

@@ -1,0 +1,22 @@
+# Archives & Downloads
+*.tar.gz
+*.tgz
+*.zip
+*.deb
+*.rpm
+
+# Temp directories
+/tmp/
+*.tmp
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Local logs
+*.log
